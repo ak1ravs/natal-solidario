@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal Solidário 2026 – Volta Redonda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="barra">
+  <a class="logo" href="#home">Natal Solidário 2026</a>
+  <nav aria-label="Menu principal">
+    <a href="#home" data-t="home">Início</a>
+    <a href="#noticias" data-t="noticias">Notícias e doações</a>
+    <a href="#cadastro" data-t="cadastro">Quero ser voluntário</a>
+    <a href="#login" data-t="login" id="nav-login">Área do organizador</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="tela">
+  <div class="hero">
+    <div>
+      <h1>Um Natal com mesa farta para todo mundo</h1>
+      <p>No dia 20 de dezembro, voluntários de Volta Redonda se reúnem para distribuir ceias, brinquedos e agasalhos. Venha ajudar.</p>
+      <a class="btn" href="#cadastro">Quero ser voluntário</a>
+      <a class="btn sec" href="#noticias">Ver arrecadações</a>
+    </div>
+    <div class="clima" aria-live="polite">
+      <h3>Previsão para o dia do evento</h3>
+      <div id="clima-conteudo">Carregando previsão…</div>
+    </div>
+  </div>
+
+  <h2>Programação</h2>
+  <div class="prog">
+    <div class="item"><time>08h00</time><div><strong>Montagem e recepção dos voluntários</strong><br>Praça Brasil – equipes recebem suas tarefas.</div></div>
+    <div class="item"><time>10h00</time><div><strong>Distribuição de agasalhos e brinquedos</strong><br>Famílias cadastradas retiram os kits.</div></div>
+    <div class="item"><time>12h30</time><div><strong>Almoço de Natal</strong><br>Ceia servida para 300 pessoas.</div></div>
+    <div class="item"><time>15h00</time><div><strong>Apresentação do coral e chegada do Papai Noel</strong><br>Atividades para as crianças.</div></div>
+    <div class="item"><time>17h00</time><div><strong>Encerramento e agradecimentos</strong><br>Balanço das doações arrecadadas.</div></div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section id="noticias" class="tela">
+  <h2>Arrecadações</h2>
+  <div class="grade" id="metas"></div>
+  <h2>Notícias</h2>
+  <div class="grade">
+    <article class="cartao"><h3>Coral confirma presença</h3><small>10/12/2026</small><p>O coral da Escola Municipal Aterrado se apresenta às 15h no palco da praça.</p></article>
+    <article class="cartao"><h3>Pontos de coleta abertos</h3><small>05/12/2026</small><p>Doações de alimentos não perecíveis podem ser entregues nas igrejas e escolas parceiras.</p></article>
+    <article class="cartao"><h3>Faltam voluntários para a cozinha</h3><small>01/12/2026</small><p>Precisamos de 15 pessoas para o preparo e a distribuição das refeições.</p></article>
+  </div>
+</section>
+
+<!-- CADASTRO -->
+<section id="cadastro" class="tela">
+  <form class="form" id="f-cad" novalidate>
+    <h2>Cadastro de voluntário</h2>
+    <div class="aviso" id="av-cad" role="status"></div>
+    <div class="campo"><label for="nome">Nome completo</label><input id="nome" autocomplete="name"><div class="msg"></div></div>
+    <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"><div class="msg"></div></div>
+    <div class="campo"><label for="tel">Telefone com DDD</label><input id="tel" inputmode="tel" placeholder="(24) 99999-9999"><div class="msg"></div></div>
+    <div class="campo"><label for="idade">Idade</label><input id="idade" type="number" min="0"><div class="msg"></div></div>
+    <div class="campo"><label for="area">Onde você quer ajudar?</label>
+      <select id="area"><option value="">Selecione</option><option>Cozinha</option><option>Distribuição de brinquedos</option><option>Recepção</option><option>Limpeza e montagem</option></select><div class="msg"></div></div>
+    <div class="campo"><div class="check"><input type="checkbox" id="termos"><label for="termos">Concordo em ser contactado pela organização do evento.</label></div><div class="msg"></div></div>
+    <button class="btn" type="submit">Enviar cadastro</button>
+  </form>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="tela">
+  <form class="form" id="f-login" novalidate>
+    <h2>Área do organizador</h2>
+    <div class="aviso" id="av-login" role="status"></div>
+    <div class="campo"><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username"><div class="msg"></div></div>
+    <div class="campo"><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password"><div class="msg"></div></div>
+    <button class="btn" type="submit">Entrar</button>
+    <p style="margin-top:1rem;font-size:.9rem;color:#556">Acesso de demonstração: <strong>organizador@natal.com</strong> / <strong>natal123</strong></p>
+  </form>
+</section>
+
+<!-- PAINEL -->
+<section id="painel" class="tela">
+  <h2>Painel do organizador</h2>
+  <p>Olá, <strong id="p-nome"></strong>. <a href="#" id="sair">Sair</a></p>
+  <h2 style="font-size:1.3rem">Voluntários cadastrados (<span id="p-total">0</span>)</h2>
+  <div class="rolagem"><table>
+    <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Área</th></tr></thead>
+    <tbody id="p-lista"></tbody>
+  </table></div>
+</section>
+</main>
+<footer>Projeto acadêmico – Natal Solidário 2026 · Dados simulados, salvos apenas no seu navegador.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
